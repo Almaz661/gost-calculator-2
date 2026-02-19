@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТТК Эксперт — Open Source Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f0e;
+    --surface: #141714;
+    --border: #2a2f2b;
+    --accent: #b8f04a;
+    --accent2: #4af0b8;
+    --text: #e8ede9;
+    --muted: #6b7c6e;
+    --code-bg: #0a0c0a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Geologica', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,15,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(184,240,74,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 80%, rgba(74,240,184,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(184,240,74,0.08); border: 1px solid rgba(184,240,74,0.2);
+    color: var(--accent); padding: 0.35rem 0.85rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900; line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 1.15rem; color: var(--muted); max-width: 580px;
+    font-weight: 400; margin-bottom: 3rem; line-height: 1.8;
+  }
+  .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+  .btn-primary {
+    background: var(--accent); color: #0d0f0e;
+    padding: 0.75rem 1.75rem; border-radius: 6px;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em;
+    text-decoration: none; transition: all 0.2s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #caf76a; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    padding: 0.75rem 1.75rem; border-radius: 6px; border: 1px solid var(--border);
+    font-weight: 500; font-size: 0.9rem; text-decoration: none; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    max-width: 700px;
+  }
+  .stat {
+    background: var(--surface); padding: 1.25rem 1.5rem;
+  }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.6rem; font-weight: 600; color: var(--accent);
+    line-height: 1; margin-bottom: 0.25rem;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.72rem; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  /* CODE BLOCKS */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow-x: auto;
+    padding: 1.5rem; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; line-height: 1.7;
+    color: #c9d1d9;
+    position: relative;
+  }
+  .code-header {
+    background: var(--surface); border: 1px solid var(--border);
+    border-bottom: none; border-radius: 8px 8px 0 0;
+    padding: 0.6rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .code-header + pre { border-radius: 0 0 8px 8px; margin-top: 0; }
+  .code-title { font-size: 0.78rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .code-lang {
+    font-size: 0.68rem; color: var(--accent); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .kw { color: #ff7b72; }
+  .str { color: #a5d6ff; }
+  .num { color: #79c0ff; }
+  .cmt { color: #6e7681; }
+  .fn { color: #d2a8ff; }
+  .cls { color: #ffa657; }
+  .prop { color: #79c0ff; }
+  .val { color: #a5d6ff; }
+  .type { color: #ffa657; }
+  .dec { color: #b8f04a; }
+
+  /* GRID LAYOUTS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  @media (max-width: 768px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(184,240,74,0.3); }
+  .card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* FOLDER TREE */
+  .tree {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    line-height: 2;
+  }
+  .tree-dir { color: var(--accent2); }
+  .tree-file { color: #c9d1d9; }
+  .tree-indent { color: var(--border); }
+  .tree-comment { color: var(--muted); }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 0; }
+  .tab {
+    padding: 0.6rem 1.2rem; font-size: 0.8rem; font-weight: 500;
+    color: var(--muted); cursor: pointer; border: 1px solid transparent;
+    border-bottom: none; border-radius: 6px 6px 0 0;
+    background: transparent; transition: all 0.15s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tab.active {
+    background: var(--code-bg); color: var(--text);
+    border-color: var(--border);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .tab-content > pre { border-radius: 0 8px 8px 8px; border-top: none; }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+
+  /* SCHEMA TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th {
+    background: var(--surface); color: var(--muted); font-weight: 600;
+    text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.06em;
+    padding: 0.6rem 1rem; text-align: left; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 0.55rem 1rem; border-bottom: 1px solid rgba(42,47,43,0.5); }
+  tr:hover td { background: rgba(184,240,74,0.02); }
+  .type-badge {
+    display: inline-block;
+    background: rgba(121,192,255,0.1); color: #79c0ff;
+    padding: 0.1rem 0.5rem; border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+  }
+  .req-badge {
+    display: inline-block;
+    background: rgba(255,123,114,0.1); color: #ff7b72;
+    padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.7rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem;
+    text-align: center; color: var(--muted); font-size: 0.82rem;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ТТК Эксперт</div>
+  <div class="nav-links">
+    <a href="#structure">Структура</a>
+    <a href="#schema">БД</a>
+    <a href="#code">Код</a>
+    <a href="#deploy">Деплой</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⚡ Open Source · EU Hosting · GDPR Ready</div>
+    <h1>ТТК<br><span>Эксперт</span></h1>
+    <p>Бесплатный open-source сервис для создания технико-технологических карт, калькуляционных карт и актов проработки по ГОСТ / ТР ТС. Аналог ChefExpert.Cloud без подписки.</p>
+    <div class="cta-group">
+      <a href="#code" class="btn-primary">Смотреть код</a>
+      <a href="#deploy" class="btn-ghost">Docker Deploy</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-val">100+</div><div class="stat-label">Ингредиентов</div></div>
+      <div class="stat"><div class="stat-val">3</div><div class="stat-label">Типа документов</div></div>
+      <div class="stat"><div class="stat-val">ГОСТ</div><div class="stat-label">Оформление</div></div>
+      <div class="stat"><div class="stat-val">MIT</div><div class="stat-label">Лицензия</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURE -->
+<section id="structure" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+<div class="section-inner">
+  <div class="section-tag">01 — Архитектура</div>
+  <h2>Структура проекта</h2>
+  <div class="two-col" style="gap: 3rem; align-items: start;">
+    <div>
+      <div class="tree">
+<span class="tree-dir">ttk-expert/</span>
+├── <span class="tree-dir">app/</span>                        <span class="tree-comment"># Next.js 15 App Router</span>
+│   ├── <span class="tree-dir">(auth)/</span>
+│   │   ├── <span class="tree-file">login/page.tsx</span>
+│   │   └── <span class="tree-file">register/page.tsx</span>
+│   ├── <span class="tree-dir">(dashboard)/</span>
+│   │   ├── <span class="tree-file">layout.tsx</span>
+│   │   ├── <span class="tree-file">page.tsx</span>              <span class="tree-comment"># Мой кабинет</span>
+│   │   ├── <span class="tree-dir">recipes/</span>
+│   │   │   ├── <span class="tree-file">page.tsx</span>          <span class="tree-comment"># Список рецептов</span>
+│   │   │   ├── <span class="tree-file">new/page.tsx</span>
+│   │   │   └── <span class="tree-file">[id]/page.tsx</span>
+│   │   ├── <span class="tree-dir">ingredients/</span>
+│   │   │   └── <span class="tree-file">page.tsx</span>
+│   │   └── <span class="tree-dir">documents/</span>
+│   │       └── <span class="tree-file">[recipeId]/page.tsx</span>
+│   ├── <span class="tree-dir">api/</span>
+│   │   ├── <span class="tree-dir">auth/[...nextauth]/</span>
+│   │   │   └── <span class="tree-file">route.ts</span>
+│   │   ├── <span class="tree-dir">recipes/</span>
+│   │   │   ├── <span class="tree-file">route.ts</span>           <span class="tree-comment"># GET list, POST create</span>
+│   │   │   └── <span class="tree-file">[id]/route.ts</span>      <span class="tree-comment"># GET, PUT, DELETE</span>
+│   │   ├── <span class="tree-dir">ingredients/</span>
+│   │   │   └── <span class="tree-file">route.ts</span>
+│   │   ├── <span class="tree-dir">pdf/</span>
+│   │   │   ├── <span class="tree-file">ttk/[id]/route.ts</span>  <span class="tree-comment"># ТТК PDF</span>
+│   │   │   ├── <span class="tree-file">kk/[id]/route.ts</span>   <span class="tree-comment"># Калькуляционная карта</span>
+│   │   │   └── <span class="tree-file">act/[id]/route.ts</span>  <span class="tree-comment"># Акт проработки</span>
+│   │   └── <span class="tree-dir">export/</span>
+│   │       └── <span class="tree-file">csv/route.ts</span>
+│   └── <span class="tree-file">layout.tsx</span>                  <span class="tree-comment"># Root layout + providers</span>
+├── <span class="tree-dir">components/</span>
+│   ├── <span class="tree-dir">ui/</span>                         <span class="tree-comment"># shadcn/ui компоненты</span>
+│   ├── <span class="tree-dir">forms/</span>
+│   │   ├── <span class="tree-file">RecipeForm.tsx</span>           <span class="tree-comment"># Форма ТТК</span>
+│   │   ├── <span class="tree-file">IngredientRow.tsx</span>
+│   │   └── <span class="tree-file">IngredientModal.tsx</span>
+│   ├── <span class="tree-dir">recipe/</span>
+│   │   ├── <span class="tree-file">NutritionPanel.tsx</span>      <span class="tree-comment"># КБЖУ + % нормы</span>
+│   │   ├── <span class="tree-file">CostPanel.tsx</span>
+│   │   └── <span class="tree-file">RecipeCard.tsx</span>
+│   └── <span class="tree-dir">pdf/</span>
+│       ├── <span class="tree-file">TtkTemplate.ts</span>          <span class="tree-comment"># pdfmake ТТК</span>
+│       ├── <span class="tree-file">KkTemplate.ts</span>
+│       └── <span class="tree-file">ActTemplate.ts</span>
+├── <span class="tree-dir">lib/</span>
+│   ├── <span class="tree-file">calculations.ts</span>          <span class="tree-comment"># Бизнес-логика расчётов</span>
+│   ├── <span class="tree-file">constants.ts</span>             <span class="tree-comment"># Суточные нормы МР 2.3.1.2432</span>
+│   ├── <span class="tree-file">prisma.ts</span>
+│   └── <span class="tree-file">auth.ts</span>
+├── <span class="tree-dir">prisma/</span>
+│   ├── <span class="tree-file">schema.prisma</span>
+│   ├── <span class="tree-file">migrations/</span>
+│   └── <span class="tree-file">seed.ts</span>                  <span class="tree-comment"># 100 стартовых ингредиентов</span>
+├── <span class="tree-dir">store/</span>
+│   └── <span class="tree-file">recipeStore.ts</span>           <span class="tree-comment"># Zustand store</span>
+├── <span class="tree-file">docker-compose.yml</span>
+├── <span class="tree-file">docker-compose.prod.yml</span>
+├── <span class="tree-file">Dockerfile</span>
+└── <span class="tree-file">.env.example</span>
+      </div>
+    </div>
+    <div>
+      <div class="three-col" style="grid-template-columns: 1fr;">
+        <div class="card"><div class="card-icon">🧮</div><h3>Автоматические расчёты</h3><p>Нетто = Брутто × (1 − потери/100). Себестоимость и КБЖУ пересчитываются в реальном времени при изменении любого ингредиента.</p></div>
+        <div class="card"><div class="card-icon">📄</div><h3>Генерация PDF</h3><p>ТТК, Калькуляционная карта и Акт проработки в едином ГОСТ-стиле через pdfmake. Таблицы, шапка предприятия, блок подписей.</p></div>
+        <div class="card"><div class="card-icon">🔐</div><h3>Auth + Приватность</h3><p>NextAuth.js с email/password и Google OAuth. Рецепты могут быть публичными или приватными. GDPR-ready: EU-хостинг, удаление аккаунта.</p></div>
+        <div class="card"><div class="card-icon">📊</div><h3>Нормы МР 2.3.1.2432</h3><p>% от суточной нормы: белки 75г, жиры 90г, углеводы 365г, калории 2500 ккал (взрослые, умеренная активность).</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- DATABASE SCHEMA -->
+<section id="schema">
+<div class="section-inner">
+  <div class="section-tag">02 — База данных</div>
+  <h2>Схема Prisma / PostgreSQL</h2>
+
+  <div style="margin-bottom: 2rem;">
+    <div class="code-header"><span class="code-title">prisma/schema.prisma</span><span class="code-lang">Prisma</span></div>
+    <pre><span class="kw">generator</span> client {
+  provider = <span class="str">"prisma-client-js"</span>
+}
+
+<span class="kw">datasource</span> db {
+  provider = <span class="str">"postgresql"</span>
+  url      = <span class="fn">env</span>(<span class="str">"DATABASE_URL"</span>)
+}
+
+<span class="cmt">// ─── Аутентификация (NextAuth) ───────────────────────────────</span>
+<span class="kw">model</span> <span class="cls">Account</span> {
+  id                <span class="type">String</span>  <span class="prop">@id</span> <span class="prop">@default</span>(<span class="fn">cuid</span>())
+  userId            <span class="type">String</span>
+  type              <span class="type">String</span>
+  provider          <span class="type">String</span>
+  providerAccountId <span class="type">String</span>
+  refresh_token     <span class="type">String</span>?
+  access_token      <span class="type">String</span>?
+  expires_at        <span class="type">Int</span>?
+  token_type        <span class="type">String</span>?
+  scope             <span class="type">String</span>?
+  id_token          <span class="type">String</span>?
+  session_state     <span class="type">String</span>?
+  user              <span class="cls">User</span>   <span class="prop">@relation</span>(fields: [userId], references: [id], onDelete: Cascade)
+  <span class="prop">@@unique</span>([provider, providerAccountId])
+}
+
+<span class="kw">model</span> <span class="cls">Session</span> {
+  id           <span class="type">String</span>   <span class="prop">@id</span> <span class="prop">@default</span>(<span class="fn">cuid</span>())
+  sessionToken <span class="type">String</span>   <span class="prop">@unique</span>
+  userId       <span class="type">String</span>
+  expires      <span class="type">DateTime</span>
+  user         <span class="cls">User</span>     <span class="prop">@relation</span>(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+<span class="kw">model</span> <span class="cls">User</span> {
+  id            <span class="type">String</span>    <span class="prop">@id</span> <span class="prop">@default</span>(<span class="fn">cuid</span>())
+  name          <span class="type">String</span>?
+  email         <span class="type">String</span>?   <span class="prop">@unique</span>
+  emailVerified <span class="type">DateTime</span>?
+  password      <span class="type">String</span>?   <span class="cmt">// bcrypt hash</span>
+  image         <span class="type">String</span>?
+  organization  <span class="type">String</span>?   <span class="cmt">// Название предприятия</span>
+  createdAt     <span class="type">DateTime</span>  <span class="prop">@default</span>(<span class="fn">now</span>())
+  accounts      <span class="cls">Account</span>[]
+  sessions      <span class="cls">Session</span>[]
+  recipes       <span class="cls">Recipe</span>[]
+  ingredients   <span class="cls">Ingredient</span>[] <span class="cmt">// Свои ингредиенты</span>
+}
+
+<span class="cmt">// ─── Ингредиенты ─────────────────────────────────────────────</span>
+<span class="kw">model</span> <span class="cls">Ingredient</span> {
+  id              <span class="type">String</span>   <span class="prop">@id</span> <span class="prop">@default</span>(<span class="fn">cuid</span>())
+  name            <span class="type">String</span>
+  unit            <span class="cls">Unit</span>     <span class="prop">@default</span>(G)
+  <span class="cmt">// КБЖУ на 100г/мл</span>
+  calories        <span class="type">Float</span>    <span class="prop">@default</span>(0)   <span class="cmt">// ккал</span>
+  proteins        <span class="type">Float</span>    <span class="prop">@default</span>(0)   <span class="cmt">// г</span>
+  fats            <span class="type">Float</span>    <span class="prop">@default</span>(0)   <span class="cmt">// г</span>
+  carbs           <span class="type">Float</span>    <span class="prop">@default</span>(0)   <span class="cmt">// г</span>
+  <span class="cmt">// Потери при обработке</span>
+  coldLossPercent <span class="type">Float</span>    <span class="prop">@default</span>(0)   <span class="cmt">// % холодная обработка</span>
+  hotLossPercent  <span class="type">Float</span>    <span class="prop">@default</span>(0)   <span class="cmt">// % термическая обработка</span>
+  <span class="cmt">// Цена</span>
+  pricePerUnit    <span class="type">Float</span>    <span class="prop">@default</span>(0)   <span class="cmt">// руб за 1кг/1л/1шт</span>
+  <span class="cmt">// Аллергены (массив, см. ТР ТС 022/2011)</span>
+  allergens       <span class="cls">Allergen</span>[]
+  <span class="cmt">// Мета</span>
+  isPublic        <span class="type">Boolean</span>  <span class="prop">@default</span>(<span class="kw">true</span>)
+  authorId        <span class="type">String</span>?
+  author          <span class="cls">User</span>?    <span class="prop">@relation</span>(fields: [authorId], references: [id])
+  createdAt       <span class="type">DateTime</span> <span class="prop">@default</span>(<span class="fn">now</span>())
+  recipeItems     <span class="cls">RecipeItem</span>[]
+}
+
+<span class="kw">enum</span> <span class="cls">Unit</span> {
+  G    <span class="cmt">// граммы</span>
+  KG   <span class="cmt">// килограммы</span>
+  ML   <span class="cmt">// миллилитры</span>
+  L    <span class="cmt">// литры</span>
+  PCS  <span class="cmt">// штуки</span>
+}
+
+<span class="kw">enum</span> <span class="cls">Allergen</span> {
+  GLUTEN CRUSTACEANS EGGS FISH PEANUTS
+  SOY MILK NUTS CELERY MUSTARD
+  SESAME SULPHITES LUPIN MOLLUSCS
+}
+
+<span class="cmt">// ─── Рецепты ─────────────────────────────────────────────────</span>
+<span class="kw">model</span> <span class="cls">Recipe</span> {
+  id           <span class="type">String</span>      <span class="prop">@id</span> <span class="prop">@default</span>(<span class="fn">cuid</span>())
+  name         <span class="type">String</span>
+  description  <span class="type">String</span>?
+  cookingMethod <span class="type">String</span>?    <span class="cmt">// Технология приготовления</span>
+  servingRules  <span class="type">String</span>?    <span class="cmt">// Правила подачи</span>
+  storageRules  <span class="type">String</span>?    <span class="cmt">// Условия хранения</span>
+  organoleptics <span class="type">Json</span>?      <span class="cmt">// {appearance, taste, smell, texture, color}</span>
+  yieldGrams   <span class="type">Float</span>?      <span class="cmt">// Выход готового блюда, г</span>
+  portionCount <span class="type">Int</span>         <span class="prop">@default</span>(1)
+  isPublic     <span class="type">Boolean</span>     <span class="prop">@default</span>(<span class="kw">false</span>)
+  authorId     <span class="type">String</span>
+  author       <span class="cls">User</span>        <span class="prop">@relation</span>(fields: [authorId], references: [id])
+  items        <span class="cls">RecipeItem</span>[]
+  category     <span class="type">String</span>?     <span class="cmt">// Категория блюда</span>
+  number       <span class="type">String</span>?     <span class="cmt">// Номер ТТК</span>
+  approvedBy   <span class="type">String</span>?     <span class="cmt">// Утверждено (ФИО)</span>
+  approvedAt   <span class="type">DateTime</span>?
+  createdAt    <span class="type">DateTime</span>    <span class="prop">@default</span>(<span class="fn">now</span>())
+  updatedAt    <span class="type">DateTime</span>    <span class="prop">@updatedAt</span>
+}
+
+<span class="kw">model</span> <span class="cls">RecipeItem</span> {
+  id           <span class="type">String</span>     <span class="prop">@id</span> <span class="prop">@default</span>(<span class="fn">cuid</span>())
+  recipeId     <span class="type">String</span>
+  ingredientId <span class="type">String</span>
+  bruttoGrams  <span class="type">Float</span>      <span class="cmt">// Масса брутто (г)</span>
+  sortOrder    <span class="type">Int</span>        <span class="prop">@default</span>(0)
+  recipe       <span class="cls">Recipe</span>     <span class="prop">@relation</span>(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient   <span class="cls">Ingredient</span> <span class="prop">@relation</span>(fields: [ingredientId], references: [id])
+  <span class="prop">@@unique</span>([recipeId, ingredientId])
+}</pre>
+  </div>
+
+  <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.5rem;">Модель Ingredient — поля</h3>
+  <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden;">
+    <table>
+      <thead><tr><th>Поле</th><th>Тип</th><th>Описание</th><th>Обязательно</th></tr></thead>
+      <tbody>
+        <tr><td>name</td><td><span class="type-badge">String</span></td><td>Название ингредиента</td><td><span class="req-badge">да</span></td></tr>
+        <tr><td>unit</td><td><span class="type-badge">Enum</span></td><td>Единица: г, кг, мл, л, шт</td><td><span class="req-badge">да</span></td></tr>
+        <tr><td>calories</td><td><span class="type-badge">Float</span></td><td>Калорийность на 100г, ккал</td><td>—</td></tr>
+        <tr><td>proteins</td><td><span class="type-badge">Float</span></td><td>Белки на 100г, г</td><td>—</td></tr>
+        <tr><td>fats</td><td><span class="type-badge">Float</span></td><td>Жиры на 100г, г</td><td>—</td></tr>
+        <tr><td>carbs</td><td><span class="type-badge">Float</span></td><td>Углеводы на 100г, г</td><td>—</td></tr>
+        <tr><td>coldLossPercent</td><td><span class="type-badge">Float</span></td><td>% потерь при холодной обработке</td><td>—</td></tr>
+        <tr><td>hotLossPercent</td><td><span class="type-badge">Float</span></td><td>% потерь при термической обработке</td><td>—</td></tr>
+        <tr><td>pricePerUnit</td><td><span class="type-badge">Float</span></td><td>Цена за единицу (руб/кг или руб/л)</td><td>—</td></tr>
+        <tr><td>allergens</td><td><span class="type-badge">Allergen[]</span></td><td>Аллергены по ТР ТС 022/2011 (14 видов)</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- CODE -->
+<section id="code" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+<div class="section-inner">
+  <div class="section-tag">03 — Ключевые файлы</div>
+  <h2>Исходный код</h2>
+
+  <!-- CALCULATIONS -->
+  <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: var(--accent2);">📐 lib/calculations.ts — Бизнес-логика расчётов</h3>
+  <div class="code-header"><span class="code-title">lib/calculations.ts</span><span class="code-lang">TypeScript</span></div>
+  <pre><span class="cmt">/**
+ * Расчёты для ТТК по ГОСТ Р 53105-2008 и МР 2.3.1.2432-08
+ */</span>
+
+<span class="cmt">// Суточные физиологические нормы (МР 2.3.1.2432-08, взрослые 18-59 лет,
+// умеренный уровень физической активности)</span>
+<span class="kw">export const</span> <span class="dec">DAILY_NORMS</span> = {
+  calories:  <span class="num">2500</span>,   <span class="cmt">// ккал</span>
+  proteins:  <span class="num">75</span>,     <span class="cmt">// г (с учётом 60% животного белка)</span>
+  fats:      <span class="num">90</span>,     <span class="cmt">// г</span>
+  carbs:     <span class="num">365</span>,    <span class="cmt">// г</span>
+  fiber:     <span class="num">20</span>,     <span class="cmt">// г (ориентировочно)</span>
+} <span class="kw">as const</span>
+
+<span class="kw">export interface</span> <span class="cls">IngredientCalcInput</span> {
+  bruttoGrams: <span class="type">number</span>
+  coldLossPercent: <span class="type">number</span>
+  hotLossPercent: <span class="type">number</span>
+  calories: <span class="type">number</span>
+  proteins: <span class="type">number</span>
+  fats: <span class="type">number</span>
+  carbs: <span class="type">number</span>
+  pricePerUnit: <span class="type">number</span>   <span class="cmt">// руб/кг</span>
+}
+
+<span class="kw">export interface</span> <span class="cls">IngredientCalcResult</span> {
+  nettoGrams: <span class="type">number</span>
+  afterHotGrams: <span class="type">number</span>
+  calories: <span class="type">number</span>
+  proteins: <span class="type">number</span>
+  fats: <span class="type">number</span>
+  carbs: <span class="type">number</span>
+  cost: <span class="type">number</span>
+}
+
+<span class="cmt">/** Расчёт одного ингредиента */</span>
+<span class="kw">export function</span> <span class="fn">calcIngredient</span>(
+  input: <span class="cls">IngredientCalcInput</span>
+): <span class="cls">IngredientCalcResult</span> {
+  <span class="kw">const</span> {
+    bruttoGrams, coldLossPercent, hotLossPercent,
+    calories, proteins, fats, carbs, pricePerUnit
+  } = input
+
+  <span class="cmt">// Нетто = брутто × (1 − потери_холод/100)</span>
+  <span class="kw">const</span> nettoGrams = bruttoGrams * (<span class="num">1</span> - coldLossPercent / <span class="num">100</span>)
+
+  <span class="cmt">// После термообработки</span>
+  <span class="kw">const</span> afterHotGrams = nettoGrams * (<span class="num">1</span> - hotLossPercent / <span class="num">100</span>)
+
+  <span class="cmt">// КБЖУ пересчитываем от нетто (до термообработки, сохраняем питательность)</span>
+  <span class="kw">const</span> factor = nettoGrams / <span class="num">100</span>
+
+  <span class="cmt">// Себестоимость: pricePerUnit в руб/кг → руб/г × брутто</span>
+  <span class="kw">const</span> cost = (pricePerUnit / <span class="num">1000</span>) * bruttoGrams
+
+  <span class="kw">return</span> {
+    nettoGrams: <span class="fn">round2</span>(nettoGrams),
+    afterHotGrams: <span class="fn">round2</span>(afterHotGrams),
+    calories: <span class="fn">round2</span>(calories * factor),
+    proteins: <span class="fn">round2</span>(proteins * factor),
+    fats: <span class="fn">round2</span>(fats * factor),
+    carbs: <span class="fn">round2</span>(carbs * factor),
+    cost: <span class="fn">round2</span>(cost),
+  }
+}
+
+<span class="kw">export interface</span> <span class="cls">RecipeTotals</span> {
+  totalBrutto: <span class="type">number</span>
+  totalNetto: <span class="type">number</span>
+  totalYield: <span class="type">number</span>
+  totalCalories: <span class="type">number</span>
+  totalProteins: <span class="type">number</span>
+  totalFats: <span class="type">number</span>
+  totalCarbs: <span class="type">number</span>
+  totalCost: <span class="type">number</span>
+  <span class="cmt">// % от суточной нормы</span>
+  pctCalories: <span class="type">number</span>
+  pctProteins: <span class="type">number</span>
+  pctFats: <span class="type">number</span>
+  pctCarbs: <span class="type">number</span>
+  <span class="cmt">// Себестоимость на порцию + наценка</span>
+  costPerPortion: <span class="type">number</span>
+  priceWithMarkup: (markup: <span class="type">number</span>) => <span class="type">number</span>
+}
+
+<span class="cmt">/** Суммарный расчёт рецепта */</span>
+<span class="kw">export function</span> <span class="fn">calcRecipeTotals</span>(
+  items: <span class="cls">IngredientCalcResult</span>[],
+  portionCount = <span class="num">1</span>
+): <span class="cls">RecipeTotals</span> {
+  <span class="kw">const</span> sum = (key: <span class="kw">keyof</span> <span class="cls">IngredientCalcResult</span>) =>
+    items.<span class="fn">reduce</span>((acc, item) => acc + (item[key] <span class="kw">as</span> <span class="type">number</span>), <span class="num">0</span>)
+
+  <span class="kw">const</span> totalCalories = <span class="fn">round2</span>(<span class="fn">sum</span>(<span class="str">'calories'</span>))
+  <span class="kw">const</span> totalProteins = <span class="fn">round2</span>(<span class="fn">sum</span>(<span class="str">'proteins'</span>))
+  <span class="kw">const</span> totalFats     = <span class="fn">round2</span>(<span class="fn">sum</span>(<span class="str">'fats'</span>))
+  <span class="kw">const</span> totalCarbs    = <span class="fn">round2</span>(<span class="fn">sum</span>(<span class="str">'carbs'</span>))
+  <span class="kw">const</span> totalCost     = <span class="fn">round2</span>(<span class="fn">sum</span>(<span class="str">'cost'</span>))
+
+  <span class="kw">return</span> {
+    totalBrutto: <span class="fn">round2</span>(<span class="fn">sum</span>(<span class="str">'nettoGrams'</span>) / (<span class="num">1</span> - <span class="num">0</span>)), <span class="cmt">// упрощение</span>
+    totalNetto: <span class="fn">round2</span>(<span class="fn">sum</span>(<span class="str">'nettoGrams'</span>)),
+    totalYield: <span class="fn">round2</span>(<span class="fn">sum</span>(<span class="str">'afterHotGrams'</span>)),
+    totalCalories, totalProteins, totalFats, totalCarbs, totalCost,
+    pctCalories: <span class="fn">round1</span>(totalCalories / DAILY_NORMS.calories * <span class="num">100</span>),
+    pctProteins: <span class="fn">round1</span>(totalProteins / DAILY_NORMS.proteins * <span class="num">100</span>),
+    pctFats:     <span class="fn">round1</span>(totalFats     / DAILY_NORMS.fats     * <span class="num">100</span>),
+    pctCarbs:    <span class="fn">round1</span>(totalCarbs    / DAILY_NORMS.carbs    * <span class="num">100</span>),
+    costPerPortion: <span class="fn">round2</span>(totalCost / portionCount),
+    priceWithMarkup: (markup: <span class="type">number</span>) =>
+      <span class="fn">round2</span>(totalCost / portionCount * (<span class="num">1</span> + markup / <span class="num">100</span>))
+  }
+}
+
+<span class="kw">const</span> <span class="fn">round2</span> = (n: <span class="type">number</span>) => Math.<span class="fn">round</span>(n * <span class="num">100</span>) / <span class="num">100</span>
+<span class="kw">const</span> <span class="fn">round1</span> = (n: <span class="type">number</span>) => Math.<span class="fn">round</span>(n * <span class="num">10</span>) / <span class="num">10</span></pre>
+
+  <hr>
+
+  <!-- RECIPE FORM -->
+  <h3 style="font-size: 1.1rem; font-weight: 600; margin: 2rem 0 1rem; color: var(--accent2);">📝 components/forms/RecipeForm.tsx — Форма ТТК</h3>
+  <div class="code-header"><span class="code-title">components/forms/RecipeForm.tsx</span><span class="code-lang">TSX</span></div>
+  <pre><span class="str">'use client'</span>
+
+<span class="kw">import</span> { useState, useEffect } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { useForm, useFieldArray, Controller } <span class="kw">from</span> <span class="str">'react-hook-form'</span>
+<span class="kw">import</span> { zodResolver } <span class="kw">from</span> <span class="str">'@hookform/resolvers/zod'</span>
+<span class="kw">import</span> { z } <span class="kw">from</span> <span class="str">'zod'</span>
+<span class="kw">import</span> { useMutation, useQuery, useQueryClient } <span class="kw">from</span> <span class="str">'@tanstack/react-query'</span>
+<span class="kw">import</span> { Button } <span class="kw">from</span> <span class="str">'@/components/ui/button'</span>
+<span class="kw">import</span> { Input } <span class="kw">from</span> <span class="str">'@/components/ui/input'</span>
+<span class="kw">import</span> { Textarea } <span class="kw">from</span> <span class="str">'@/components/ui/textarea'</span>
+<span class="kw">import</span> { Switch } <span class="kw">from</span> <span class="str">'@/components/ui/switch'</span>
+<span class="kw">import</span> { NutritionPanel } <span class="kw">from</span> <span class="str">'@/components/recipe/NutritionPanel'</span>
+<span class="kw">import</span> { IngredientRow } <span class="kw">from</span> <span class="str">'./IngredientRow'</span>
+<span class="kw">import</span> { calcIngredient, calcRecipeTotals } <span class="kw">from</span> <span class="str">'@/lib/calculations'</span>
+<span class="kw">import</span> { useRouter } <span class="kw">from</span> <span class="str">'next/navigation'</span>
+
+<span class="kw">const</span> recipeSchema = z.<span class="fn">object</span>({
+  name:         z.<span class="fn">string</span>().<span class="fn">min</span>(<span class="num">2</span>, <span class="str">'Минимум 2 символа'</span>),
+  number:       z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  description:  z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  cookingMethod: z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  servingRules: z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  storageRules: z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  portionCount: z.<span class="fn">coerce</span>.<span class="fn">number</span>().<span class="fn">int</span>().<span class="fn">positive</span>(),
+  isPublic:     z.<span class="fn">boolean</span>(),
+  approvedBy:   z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  <span class="cmt">// Органолептические показатели</span>
+  appearance:   z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  taste:        z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  smell:        z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  texture:      z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  color:        z.<span class="fn">string</span>().<span class="fn">optional</span>(),
+  <span class="cmt">// Ингредиенты</span>
+  items: z.<span class="fn">array</span>(z.<span class="fn">object</span>({
+    ingredientId: z.<span class="fn">string</span>().<span class="fn">min</span>(<span class="num">1</span>, <span class="str">'Выберите ингредиент'</span>),
+    bruttoGrams:  z.<span class="fn">coerce</span>.<span class="fn">number</span>().<span class="fn">positive</span>(<span class="str">'Масса > 0'</span>),
+  })).<span class="fn">min</span>(<span class="num">1</span>, <span class="str">'Добавьте хотя бы один ингредиент'</span>),
+})
+
+<span class="kw">type</span> <span class="cls">RecipeFormData</span> = z.<span class="fn">infer</span>&lt;<span class="kw">typeof</span> recipeSchema&gt;
+
+<span class="kw">interface</span> <span class="cls">RecipeFormProps</span> {
+  recipeId?: <span class="type">string</span>      <span class="cmt">// если передан — режим редактирования</span>
+}
+
+<span class="kw">export function</span> <span class="fn">RecipeForm</span>({ recipeId }: <span class="cls">RecipeFormProps</span>) {
+  <span class="kw">const</span> router = <span class="fn">useRouter</span>()
+  <span class="kw">const</span> qc = <span class="fn">useQueryClient</span>()
+  <span class="kw">const</span> isEditing = !!recipeId
+
+  <span class="cmt">// Загружаем существующий рецепт (если редактирование)</span>
+  <span class="kw">const</span> { data: existing } = <span class="fn">useQuery</span>({
+    queryKey: [<span class="str">'recipe'</span>, recipeId],
+    queryFn: () => <span class="fn">fetch</span>(<span class="str">`/api/recipes/${recipeId}`</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>()),
+    enabled: isEditing,
+  })
+
+  <span class="cmt">// Список всех ингредиентов</span>
+  <span class="kw">const</span> { data: ingredients = [] } = <span class="fn">useQuery</span>({
+    queryKey: [<span class="str">'ingredients'</span>],
+    queryFn: () => <span class="fn">fetch</span>(<span class="str">'/api/ingredients'</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>()),
+    staleTime: <span class="num">5</span> * <span class="num">60</span> * <span class="num">1000</span>,
+  })
+
+  <span class="kw">const</span> {
+    register, control, handleSubmit, watch,
+    formState: { errors }, reset
+  } = <span class="fn">useForm</span>&lt;<span class="cls">RecipeFormData</span>&gt;({
+    resolver: <span class="fn">zodResolver</span>(recipeSchema),
+    defaultValues: {
+      portionCount: <span class="num">1</span>, isPublic: <span class="kw">false</span>, items: []
+    }
+  })
+
+  <span class="cmt">// Сбрасываем форму при загрузке данных</span>
+  <span class="fn">useEffect</span>(() => {
+    <span class="kw">if</span> (existing) <span class="fn">reset</span>({
+      ...existing,
+      items: existing.items.<span class="fn">map</span>((i: <span class="kw">any</span>) => ({
+        ingredientId: i.ingredientId,
+        bruttoGrams: i.bruttoGrams,
+      }))
+    })
+  }, [existing, reset])
+
+  <span class="kw">const</span> { fields, append, remove, move } = <span class="fn">useFieldArray</span>({
+    control, name: <span class="str">'items'</span>
+  })
+
+  <span class="cmt">// Live расчёт КБЖУ и себестоимости</span>
+  <span class="kw">const</span> watchedItems = <span class="fn">watch</span>(<span class="str">'items'</span>)
+  <span class="kw">const</span> portionCount = <span class="fn">watch</span>(<span class="str">'portionCount'</span>)
+
+  <span class="kw">const</span> calcResults = watchedItems?.<span class="fn">map</span>(item => {
+    <span class="kw">const</span> ing = ingredients.<span class="fn">find</span>((i: <span class="kw">any</span>) => i.id === item.ingredientId)
+    <span class="kw">if</span> (!ing) <span class="kw">return null</span>
+    <span class="kw">return</span> <span class="fn">calcIngredient</span>({
+      bruttoGrams: item.bruttoGrams || <span class="num">0</span>,
+      coldLossPercent: ing.coldLossPercent,
+      hotLossPercent: ing.hotLossPercent,
+      calories: ing.calories,
+      proteins: ing.proteins,
+      fats: ing.fats,
+      carbs: ing.carbs,
+      pricePerUnit: ing.pricePerUnit,
+    })
+  }).<span class="fn">filter</span>(Boolean)
+
+  <span class="kw">const</span> totals = calcResults.length > <span class="num">0</span>
+    ? <span class="fn">calcRecipeTotals</span>(calcResults, portionCount)
+    : <span class="kw">null</span>
+
+  <span class="cmt">// Мутация сохранения</span>
+  <span class="kw">const</span> saveMutation = <span class="fn">useMutation</span>({
+    mutationFn: <span class="kw">async</span> (data: <span class="cls">RecipeFormData</span>) => {
+      <span class="kw">const</span> url = isEditing
+        ? <span class="str">`/api/recipes/${recipeId}`</span>
+        : <span class="str">'/api/recipes'</span>
+      <span class="kw">const</span> method = isEditing ? <span class="str">'PUT'</span> : <span class="str">'POST'</span>
+      <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(url, {
+        method,
+        headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+        body: JSON.<span class="fn">stringify</span>({
+          ...data,
+          organoleptics: {
+            appearance: data.appearance,
+            taste: data.taste,
+            smell: data.smell,
+            texture: data.texture,
+            color: data.color,
+          }
+        })
+      })
+      <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> <span class="cls">Error</span>(<span class="kw">await</span> res.<span class="fn">text</span>())
+      <span class="kw">return</span> res.<span class="fn">json</span>()
+    },
+    onSuccess: (data) => {
+      qc.<span class="fn">invalidateQueries</span>({ queryKey: [<span class="str">'recipes'</span>] })
+      router.<span class="fn">push</span>(<span class="str">`/recipes/${data.id}`</span>)
+    }
+  })
+
+  <span class="kw">return</span> (
+    &lt;<span class="cls">form</span> onSubmit={<span class="fn">handleSubmit</span>(d => saveMutation.<span class="fn">mutate</span>(d))}
+          className=<span class="str">"space-y-8"</span>&gt;
+
+      {<span class="cmt">/* Шапка рецепта */</span>}
+      &lt;<span class="cls">div</span> className=<span class="str">"grid grid-cols-3 gap-4"</span>&gt;
+        &lt;<span class="cls">div</span> className=<span class="str">"col-span-2 space-y-1"</span>&gt;
+          &lt;<span class="cls">label</span>&gt;Наименование блюда *&lt;/<span class="cls">label</span>&gt;
+          &lt;<span class="cls">Input</span> {...<span class="fn">register</span>(<span class="str">'name'</span>)} placeholder=<span class="str">"Борщ украинский"</span> /&gt;
+          {errors.name &amp;&amp; &lt;<span class="cls">p</span> className=<span class="str">"text-destructive text-sm"</span>&gt;{errors.name.message}&lt;/<span class="cls">p</span>&gt;}
+        &lt;/<span class="cls">div</span>&gt;
+        &lt;<span class="cls">div</span> className=<span class="str">"space-y-1"</span>&gt;
+          &lt;<span class="cls">label</span>&gt;Номер ТТК&lt;/<span class="cls">label</span>&gt;
+          &lt;<span class="cls">Input</span> {...<span class="fn">register</span>(<span class="str">'number'</span>)} placeholder=<span class="str">"ТТК-001"</span> /&gt;
+        &lt;/<span class="cls">div</span>&gt;
+      &lt;/<span class="cls">div</span>&gt;
+
+      {<span class="cmt">/* Таблица ингредиентов */</span>}
+      &lt;<span class="cls">div</span>&gt;
+        &lt;<span class="cls">h3</span> className=<span class="str">"font-semibold mb-4"</span>&gt;
+          Ингредиенты
+          &lt;<span class="cls">span</span> className=<span class="str">"text-muted-foreground text-sm ml-2"</span>&gt;
+            (брутто → нетто рассчитывается автоматически)
+          &lt;/<span class="cls">span</span>&gt;
+        &lt;/<span class="cls">h3</span>&gt;
+
+        <span class="cmt">// Заголовки таблицы</span>
+        &lt;<span class="cls">div</span> className=<span class="str">"grid grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] gap-2 text-xs
+          text-muted-foreground px-2 pb-1 border-b"</span>&gt;
+          &lt;<span class="cls">span</span>&gt;Ингредиент&lt;/<span class="cls">span</span>&gt;
+          &lt;<span class="cls">span</span>&gt;Брутто, г&lt;/<span class="cls">span</span>&gt;
+          &lt;<span class="cls">span</span>&gt;Нетто, г&lt;/<span class="cls">span</span>&gt;
+          &lt;<span class="cls">span</span>&gt;Выход, г&lt;/<span class="cls">span</span>&gt;
+          &lt;<span class="cls">span</span>&gt;Цена, ₽&lt;/<span class="cls">span</span>&gt;
+          &lt;<span class="cls">span</span>&gt;&lt;/<span class="cls">span</span>&gt;
+        &lt;/<span class="cls">div</span>&gt;
+
+        {fields.<span class="fn">map</span>((field, index) => (
+          &lt;<span class="cls">IngredientRow</span>
+            key={field.id}
+            index={index}
+            control={control}
+            register={register}
+            errors={errors}
+            ingredients={ingredients}
+            calcResult={calcResults[index]}
+            onRemove={() => <span class="fn">remove</span>(index)}
+          /&gt;
+        ))}
+
+        &lt;<span class="cls">Button</span>
+          type=<span class="str">"button"</span>
+          variant=<span class="str">"outline"</span>
+          size=<span class="str">"sm"</span>
+          onClick={() => <span class="fn">append</span>({ ingredientId: <span class="str">''</span>, bruttoGrams: <span class="num">0</span> })}
+          className=<span class="str">"mt-2"</span>
+        &gt;
+          + Добавить ингредиент
+        &lt;/<span class="cls">Button</span>&gt;
+
+        {errors.items &amp;&amp; (
+          &lt;<span class="cls">p</span> className=<span class="str">"text-destructive text-sm mt-1"</span>&gt;
+            {errors.items.message || errors.items.root?.message}
+          &lt;/<span class="cls">p</span>&gt;
+        )}
+      &lt;/<span class="cls">div</span>&gt;
+
+      {<span class="cmt">/* КБЖУ + себестоимость — live preview */</span>}
+      {totals &amp;&amp; &lt;<span class="cls">NutritionPanel</span> totals={totals} /&gt;}
+
+      {<span class="cmt">/* Технология и органолептика */</span>}
+      &lt;<span class="cls">div</span> className=<span class="str">"grid grid-cols-2 gap-4"</span>&gt;
+        &lt;<span class="cls">div</span> className=<span class="str">"space-y-1"</span>&gt;
+          &lt;<span class="cls">label</span>&gt;Технология приготовления&lt;/<span class="cls">label</span>&gt;
+          &lt;<span class="cls">Textarea</span> {...<span class="fn">register</span>(<span class="str">'cookingMethod'</span>)} rows={4} /&gt;
+        &lt;/<span class="cls">div</span>&gt;
+        &lt;<span class="cls">div</span> className=<span class="str">"space-y-4"</span>&gt;
+          &lt;<span class="cls">div</span> className=<span class="str">"space-y-1"</span>&gt;
+            &lt;<span class="cls">label</span>&gt;Внешний вид&lt;/<span class="cls">label</span>&gt;
+            &lt;<span class="cls">Input</span> {...<span class="fn">register</span>(<span class="str">'appearance'</span>)} /&gt;
+          &lt;/<span class="cls">div</span>&gt;
+          &lt;<span class="cls">div</span> className=<span class="str">"space-y-1"</span>&gt;
+            &lt;<span class="cls">label</span>&gt;Вкус&lt;/<span class="cls">label</span>&gt;
+            &lt;<span class="cls">Input</span> {...<span class="fn">register</span>(<span class="str">'taste'</span>)} /&gt;
+          &lt;/<span class="cls">div</span>&gt;
+          &lt;<span class="cls">div</span> className=<span class="str">"space-y-1"</span>&gt;
+            &lt;<span class="cls">label</span>&gt;Запах&lt;/<span class="cls">label</span>&gt;
+            &lt;<span class="cls">Input</span> {...<span class="fn">register</span>(<span class="str">'smell'</span>)} /&gt;
+          &lt;/<span class="cls">div</span>&gt;
+          &lt;<span class="cls">div</span> className=<span class="str">"space-y-1"</span>&gt;
+            &lt;<span class="cls">label</span>&gt;Консистенция&lt;/<span class="cls">label</span>&gt;
+            &lt;<span class="cls">Input</span> {...<span class="fn">register</span>(<span class="str">'texture'</span>)} /&gt;
+          &lt;/<span class="cls">div</span>&gt;
+        &lt;/<span class="cls">div</span>&gt;
+      &lt;/<span class="cls">div</span>&gt;
+
+      {<span class="cmt">/* Публичность + кнопки */</span>}
+      &lt;<span class="cls">div</span> className=<span class="str">"flex items-center justify-between"</span>&gt;
+        &lt;<span class="cls">Controller</span>
+          control={control}
+          name=<span class="str">"isPublic"</span>
+          render={({ field }) => (
+            &lt;<span class="cls">div</span> className=<span class="str">"flex items-center gap-2"</span>&gt;
+              &lt;<span class="cls">Switch</span> checked={field.value} onCheckedChange={field.onChange} /&gt;
+              &lt;<span class="cls">span</span> className=<span class="str">"text-sm"</span>&gt;Публичный рецепт&lt;/<span class="cls">span</span>&gt;
+            &lt;/<span class="cls">div</span>&gt;
+          )}
+        /&gt;
+        &lt;<span class="cls">div</span> className=<span class="str">"flex gap-2"</span>&gt;
+          &lt;<span class="cls">Button</span> type=<span class="str">"button"</span> variant=<span class="str">"outline"</span>
+                  onClick={() => router.<span class="fn">back</span>()}&gt;Отмена&lt;/<span class="cls">Button</span>&gt;
+          &lt;<span class="cls">Button</span> type=<span class="str">"submit"</span> disabled={saveMutation.isPending}&gt;
+            {saveMutation.isPending ? <span class="str">'Сохранение...'</span> : <span class="str">'Сохранить ТТК'</span>}
+          &lt;/<span class="cls">Button</span>&gt;
+        &lt;/<span class="cls">div</span>&gt;
+      &lt;/<span class="cls">div</span>&gt;
+    &lt;/<span class="cls">form</span>&gt;
+  )
+}</pre>
+
+  <hr>
+
+  <!-- PDF ENDPOINT -->
+  <h3 style="font-size: 1.1rem; font-weight: 600; margin: 2rem 0 1rem; color: var(--accent2);">📄 API endpoint — Генерация ТТК PDF</h3>
+  <div class="code-header"><span class="code-title">app/api/pdf/ttk/[id]/route.ts</span><span class="code-lang">TypeScript</span></div>
+  <pre><span class="kw">import</span> { NextRequest, NextResponse } <span class="kw">from</span> <span class="str">'next/server'</span>
+<span class="kw">import</span> { getServerSession } <span class="kw">from</span> <span class="str">'next-auth'</span>
+<span class="kw">import</span> { authOptions } <span class="kw">from</span> <span class="str">'@/lib/auth'</span>
+<span class="kw">import</span> { prisma } <span class="kw">from</span> <span class="str">'@/lib/prisma'</span>
+<span class="kw">import</span> { calcIngredient, calcRecipeTotals } <span class="kw">from</span> <span class="str">'@/lib/calculations'</span>
+<span class="kw">import</span> { buildTtkDocument } <span class="kw">from</span> <span class="str">'@/components/pdf/TtkTemplate'</span>
+<span class="kw">import</span> PdfPrinter <span class="kw">from</span> <span class="str">'pdfmake'</span>
+<span class="kw">import</span> fonts <span class="kw">from</span> <span class="str">'@/lib/pdfFonts'</span>     <span class="cmt">// Times New Roman + GOST</span>
+
+<span class="kw">export async function</span> <span class="fn">GET</span>(
+  req: NextRequest,
+  { params }: { params: { id: <span class="type">string</span> } }
+) {
+  <span class="kw">const</span> session = <span class="kw">await</span> <span class="fn">getServerSession</span>(authOptions)
+  <span class="kw">if</span> (!session) <span class="kw">return</span> NextResponse.<span class="fn">json</span>({ error: <span class="str">'Unauthorized'</span> }, { status: <span class="num">401</span> })
+
+  <span class="kw">const</span> recipe = <span class="kw">await</span> prisma.recipe.<span class="fn">findUnique</span>({
+    where: { id: params.id },
+    include: {
+      items: { include: { ingredient: <span class="kw">true</span> }, orderBy: { sortOrder: <span class="str">'asc'</span> } },
+      author: { select: { name: <span class="kw">true</span>, organization: <span class="kw">true</span> } }
+    }
+  })
+
+  <span class="kw">if</span> (!recipe) <span class="kw">return</span> NextResponse.<span class="fn">json</span>({ error: <span class="str">'Не найдено'</span> }, { status: <span class="num">404</span> })
+
+  <span class="cmt">// Проверка доступа</span>
+  <span class="kw">if</span> (!recipe.isPublic &amp;&amp; recipe.authorId !== session.user.id) {
+    <span class="kw">return</span> NextResponse.<span class="fn">json</span>({ error: <span class="str">'Доступ запрещён'</span> }, { status: <span class="num">403</span> })
+  }
+
+  <span class="cmt">// Пересчёт всех ингредиентов</span>
+  <span class="kw">const</span> calcItems = recipe.items.<span class="fn">map</span>(item => ({
+    ingredient: item.ingredient,
+    calc: <span class="fn">calcIngredient</span>({
+      bruttoGrams: item.bruttoGrams,
+      coldLossPercent: item.ingredient.coldLossPercent,
+      hotLossPercent:  item.ingredient.hotLossPercent,
+      calories: item.ingredient.calories,
+      proteins: item.ingredient.proteins,
+      fats:     item.ingredient.fats,
+      carbs:    item.ingredient.carbs,
+      pricePerUnit: item.ingredient.pricePerUnit,
+    })
+  }))
+
+  <span class="kw">const</span> totals = <span class="fn">calcRecipeTotals</span>(
+    calcItems.<span class="fn">map</span>(i => i.calc),
+    recipe.portionCount
+  )
+
+  <span class="cmt">// Сборка pdfmake docDefinition</span>
+  <span class="kw">const</span> docDef = <span class="fn">buildTtkDocument</span>({
+    recipe,
+    calcItems,
+    totals,
+    organization: recipe.author.organization || <span class="str">''</span>,
+  })
+
+  <span class="kw">const</span> printer = <span class="kw">new</span> <span class="cls">PdfPrinter</span>(fonts)
+  <span class="kw">const</span> pdfDoc = printer.<span class="fn">createPdfKitDocument</span>(docDef)
+
+  <span class="kw">const</span> chunks: <span class="cls">Buffer</span>[] = []
+  <span class="kw">await new</span> <span class="cls">Promise</span>&lt;<span class="kw">void</span>&gt;((resolve, reject) => {
+    pdfDoc.<span class="fn">on</span>(<span class="str">'data'</span>, chunk => chunks.<span class="fn">push</span>(chunk))
+    pdfDoc.<span class="fn">on</span>(<span class="str">'end'</span>, resolve)
+    pdfDoc.<span class="fn">on</span>(<span class="str">'error'</span>, reject)
+    pdfDoc.<span class="fn">end</span>()
+  })
+
+  <span class="kw">const</span> buffer = Buffer.<span class="fn">concat</span>(chunks)
+  <span class="kw">const</span> filename = <span class="fn">encodeURIComponent</span>(
+    <span class="str">`ТТК_${recipe.name.replace(/\s+/g, '_')}.pdf`</span>
+  )
+
+  <span class="kw">return new</span> <span class="cls">NextResponse</span>(buffer, {
+    headers: {
+      <span class="str">'Content-Type'</span>: <span class="str">'application/pdf'</span>,
+      <span class="str">'Content-Disposition'</span>: <span class="str">`attachment; filename*=UTF-8''${filename}`</span>,
+      <span class="str">'Cache-Control'</span>: <span class="str">'no-store'</span>,
+    }
+  })
+}</pre>
+
+  <hr>
+
+  <!-- PDF TEMPLATE -->
+  <h3 style="font-size: 1.1rem; font-weight: 600; margin: 2rem 0 1rem; color: var(--accent2);">🖨 components/pdf/TtkTemplate.ts — pdfmake ГОСТ-шаблон</h3>
+  <div class="code-header"><span class="code-title">components/pdf/TtkTemplate.ts</span><span class="code-lang">TypeScript</span></div>
+  <pre><span class="kw">import type</span> { TDocumentDefinitions, StyleDictionary } <span class="kw">from</span> <span class="str">'pdfmake/interfaces'</span>
+<span class="kw">import type</span> { RecipeTotals, IngredientCalcResult } <span class="kw">from</span> <span class="str">'@/lib/calculations'</span>
+
+<span class="kw">const</span> STYLES: StyleDictionary = {
+  header1: { fontSize: <span class="num">14</span>, bold: <span class="kw">true</span>, alignment: <span class="str">'center'</span>, margin: [<span class="num">0</span>,<span class="num">4</span>,<span class="num">0</span>,<span class="num">4</span>] },
+  header2: { fontSize: <span class="num">12</span>, bold: <span class="kw">true</span>, margin: [<span class="num">0</span>,<span class="num">8</span>,<span class="num">0</span>,<span class="num">4</span>] },
+  tableHeader: { fontSize: <span class="num">9</span>, bold: <span class="kw">true</span>, fillColor: <span class="str">'#f2f2f2'</span> },
+  cell: { fontSize: <span class="num">9</span>, alignment: <span class="str">'center'</span> },
+  cellLeft: { fontSize: <span class="num">9</span>, alignment: <span class="str">'left'</span> },
+  small: { fontSize: <span class="num">8</span>, color: <span class="str">'#555'</span> },
+  bold: { bold: <span class="kw">true</span> },
+  footer: { fontSize: <span class="num">8</span>, color: <span class="str">'#777'</span>, alignment: <span class="str">'right'</span> }
+}
+
+<span class="kw">interface</span> <span class="cls">BuildTtkParams</span> {
+  recipe: <span class="kw">any</span>
+  calcItems: { ingredient: <span class="kw">any</span>; calc: <span class="cls">IngredientCalcResult</span> }[]
+  totals: <span class="cls">RecipeTotals</span>
+  organization: <span class="type">string</span>
+}
+
+<span class="kw">export function</span> <span class="fn">buildTtkDocument</span>(p: <span class="cls">BuildTtkParams</span>): <span class="cls">TDocumentDefinitions</span> {
+  <span class="kw">const</span> { recipe, calcItems, totals, organization } = p
+  <span class="kw">const</span> now = <span class="kw">new</span> <span class="cls">Date</span>().<span class="fn">toLocaleDateString</span>(<span class="str">'ru-RU'</span>)
+
+  <span class="cmt">// Аллергены блюда</span>
+  <span class="kw">const</span> allergenSet = <span class="kw">new</span> <span class="cls">Set</span>&lt;<span class="type">string</span>&gt;()
+  calcItems.<span class="fn">forEach</span>(({ ingredient }) =>
+    ingredient.allergens?.<span class="fn">forEach</span>((a: <span class="type">string</span>) => allergenSet.<span class="fn">add</span>(a))
+  )
+  <span class="kw">const</span> allergenStr = allergenSet.size > <span class="num">0</span>
+    ? [...allergenSet].<span class="fn">join</span>(<span class="str">', '</span>)
+    : <span class="str">'не содержит'</span>
+
+  <span class="kw">return</span> {
+    pageSize: <span class="str">'A4'</span>,
+    pageMargins: [<span class="num">40</span>, <span class="num">60</span>, <span class="num">40</span>, <span class="num">60</span>],
+    defaultStyle: { font: <span class="str">'Times'</span>, fontSize: <span class="num">10</span>, lineHeight: <span class="num">1.3</span> },
+    styles: STYLES,
+
+    header: (page, pages) => ({
+      text: <span class="str">`Стр. ${page} из ${pages}`</span>,
+      style: <span class="str">'footer'</span>, margin: [<span class="num">0</span>, <span class="num">15</span>, <span class="num">40</span>, <span class="num">0</span>]
+    }),
+
+    content: [
+      <span class="cmt">// ── ШАПКА ─────────────────────────────────────────────</span>
+      {
+        columns: [
+          {
+            stack: [
+              { text: <span class="str">'УТВЕРЖДАЮ'</span>, bold: <span class="kw">true</span>, fontSize: <span class="num">9</span> },
+              { text: <span class="str">`Руководитель: ${organization || '_________________'}`</span>,
+                fontSize: <span class="num">9</span> },
+              { text: <span class="str">`«____» __________ ${now.split(<span class="str">'.'</span>)[2]} г.`</span>, fontSize: <span class="num">9</span> }
+            ],
+            width: <span class="str">'45%'</span>
+          },
+          {
+            stack: [
+              { text: organization || <span class="str">'Наименование предприятия'</span>,
+                alignment: <span class="str">'center'</span>, bold: <span class="kw">true</span>, fontSize: <span class="num">11</span> }
+            ],
+            width: <span class="str">'*'</span>
+          }
+        ],
+        margin: [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">16</span>]
+      },
+
+      <span class="cmt">// ── ЗАГОЛОВОК ─────────────────────────────────────────</span>
+      { text: <span class="str">'ТЕХНИКО-ТЕХНОЛОГИЧЕСКАЯ КАРТА'</span>, style: <span class="str">'header1'</span> },
+      {
+        text: <span class="str">`на блюдо: ${recipe.name.toUpperCase()}`</span>,
+        style: <span class="str">'header1'</span>
+      },
+      {
+        columns: [
+          { text: <span class="str">`ТТК № ${recipe.number || '____'}`</span>, fontSize: <span class="num">9</span> },
+          { text: <span class="str">`Дата: ${now}`</span>, fontSize: <span class="num">9</span>, alignment: <span class="str">'right'</span> }
+        ],
+        margin: [<span class="num">0</span>, <span class="num">4</span>, <span class="num">0</span>, <span class="num">12</span>]
+      },
+
+      <span class="cmt">// ── 1. ОБЛАСТЬ ПРИМЕНЕНИЯ ────────────────────────────</span>
+      { text: <span class="str">'1. ОБЛАСТЬ ПРИМЕНЕНИЯ'</span>, style: <span class="str">'header2'</span> },
+      {
+        text: <span class="str">`Настоящая технико-технологическая карта распространяется на блюдо `</span> +
+              <span class="str">`«${recipe.name}», вырабатываемое ${organization || 'предприятием общественного питания'}.`</span>,
+        fontSize: <span class="num">10</span>
+      },
+
+      <span class="cmt">// ── 2. ПЕРЕЧЕНЬ СЫРЬЯ ────────────────────────────────</span>
+      { text: <span class="str">'2. ПЕРЕЧЕНЬ СЫРЬЯ'</span>, style: <span class="str">'header2'</span> },
+
+      <span class="cmt">// Таблица ингредиентов</span>
+      {
+        table: {
+          headerRows: <span class="num">1</span>,
+          widths: [<span class="str">'*'</span>, <span class="num">55</span>, <span class="num">55</span>, <span class="num">55</span>, <span class="num">55</span>, <span class="num">55</span>],
+          body: [
+            <span class="cmt">// Заголовок</span>
+            [
+              { text: <span class="str">'Наименование сырья'</span>, style: <span class="str">'tableHeader'</span> },
+              { text: <span class="str">'Брутто, г'</span>, style: <span class="str">'tableHeader'</span> },
+              { text: <span class="str">'Нетто, г'</span>, style: <span class="str">'tableHeader'</span> },
+              { text: <span class="str">'Выход, г'</span>, style: <span class="str">'tableHeader'</span> },
+              { text: <span class="str">'% хол.'</span>, style: <span class="str">'tableHeader'</span> },
+              { text: <span class="str">'% терм.'</span>, style: <span class="str">'tableHeader'</span> },
+            ],
+            <span class="cmt">// Строки ингредиентов</span>
+            ...calcItems.<span class="fn">map</span>(({ ingredient, calc }) => [
+              { text: ingredient.name, style: <span class="str">'cellLeft'</span> },
+              { text: <span class="fn">String</span>(ingredient.bruttoGrams ?? <span class="str">'—'</span>), style: <span class="str">'cell'</span> },
+              <span class="cmt">// netto из calcItems</span>
+              { text: <span class="fn">String</span>(calc.nettoGrams), style: <span class="str">'cell'</span> },
+              { text: <span class="fn">String</span>(calc.afterHotGrams), style: <span class="str">'cell'</span> },
+              { text: <span class="fn">String</span>(ingredient.coldLossPercent), style: <span class="str">'cell'</span> },
+              { text: <span class="fn">String</span>(ingredient.hotLossPercent), style: <span class="str">'cell'</span> },
+            ]),
+            <span class="cmt">// Итого</span>
+            [
+              { text: <span class="str">'ИТОГО'</span>, style: <span class="str">'tableHeader'</span>, colSpan: <span class="num">1</span> },
+              { text: <span class="str">''</span>, style: <span class="str">'cell'</span> },
+              { text: <span class="fn">String</span>(totals.totalNetto), style: <span class="str">'tableHeader'</span> },
+              { text: <span class="fn">String</span>(totals.totalYield), style: <span class="str">'tableHeader'</span> },
+              { text: <span class="str">''</span> }, { text: <span class="str">''</span> }
+            ]
+          ]
+        },
+        layout: <span class="str">'lightHorizontalLines'</span>
+      },
+
+      <span class="cmt">// ── 3. ТЕХНОЛОГИЯ ПРИГОТОВЛЕНИЯ ──────────────────────</span>
+      { text: <span class="str">'3. ТЕХНОЛОГИЯ ПРИГОТОВЛЕНИЯ'</span>, style: <span class="str">'header2'</span> },
+      { text: recipe.cookingMethod || <span class="str">'Описание технологии приготовления.'</span> },
+
+      <span class="cmt">// ── 4. ОРГАНОЛЕПТИЧЕСКИЕ ПОКАЗАТЕЛИ ─────────────────</span>
+      { text: <span class="str">'4. ОРГАНОЛЕПТИЧЕСКИЕ ПОКАЗАТЕЛИ'</span>, style: <span class="str">'header2'</span> },
+      {
+        table: {
+          widths: [<span class="num">120</span>, <span class="str">'*'</span>],
+          body: [
+            [{ text: <span class="str">'Внешний вид'</span>, style: <span class="str">'tableHeader'</span> },
+             recipe.organoleptics?.appearance || <span class="str">'—'</span>],
+            [{ text: <span class="str">'Цвет'</span>, style: <span class="str">'tableHeader'</span> },
+             recipe.organoleptics?.color || <span class="str">'—'</span>],
+            [{ text: <span class="str">'Вкус'</span>, style: <span class="str">'tableHeader'</span> },
+             recipe.organoleptics?.taste || <span class="str">'—'</span>],
+            [{ text: <span class="str">'Запах'</span>, style: <span class="str">'tableHeader'</span> },
+             recipe.organoleptics?.smell || <span class="str">'—'</span>],
+            [{ text: <span class="str">'Консистенция'</span>, style: <span class="str">'tableHeader'</span> },
+             recipe.organoleptics?.texture || <span class="str">'—'</span>],
+          ]
+        }, layout: <span class="str">'lightHorizontalLines'</span>, margin: [<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">12</span>]
+      },
+
+      <span class="cmt">// ── 5. ПИЩЕВАЯ ЦЕННОСТЬ ─────────────────────────────</span>
+      { text: <span class="str">'5. ПИЩЕВАЯ И ЭНЕРГЕТИЧЕСКАЯ ЦЕННОСТЬ'</span>, style: <span class="str">'header2'</span> },
+      {
+        table: {
+          widths: [<span class="str">'*'</span>, <span class="num">60</span>, <span class="num">60</span>, <span class="num">60</span>, <span class="num">70</span>],
+          body: [
+            [{ text: <span class="str">'Показатель'</span>, style: <span class="str">'tableHeader'</span> },
+             { text: <span class="str">'Белки, г'</span>, style: <span class="str">'tableHeader'</span> },
+             { text: <span class="str">'Жиры, г'</span>, style: <span class="str">'tableHeader'</span> },
+             { text: <span class="str">'Угл., г'</span>, style: <span class="str">'tableHeader'</span> },
+             { text: <span class="str">'Калор., ккал'</span>, style: <span class="str">'tableHeader'</span> }],
+            [<span class="str">'На порцию'</span>,
+             <span class="fn">String</span>(totals.totalProteins),
+             <span class="fn">String</span>(totals.totalFats),
+             <span class="fn">String</span>(totals.totalCarbs),
+             <span class="fn">String</span>(totals.totalCalories)],
+            [<span class="str">'% от суточной нормы (МР 2.3.1.2432)'</span>,
+             <span class="str">`${totals.pctProteins}%`</span>,
+             <span class="str">`${totals.pctFats}%`</span>,
+             <span class="str">`${totals.pctCarbs}%`</span>,
+             <span class="str">`${totals.pctCalories}%`</span>],
+          ]
+        }, layout: <span class="str">'lightHorizontalLines'</span>, margin: [<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">12</span>]
+      },
+      { text: <span class="str">`Аллергены: ${allergenStr}`</span>,
+        fontSize: <span class="num">9</span>, margin: [<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">16</span>] },
+
+      <span class="cmt">// ── ПОДПИСИ ─────────────────────────────────────────</span>
+      {
+        columns: [
+          {
+            stack: [
+              { text: <span class="str">'Ответственный разработчик:'</span>, fontSize: <span class="num">9</span> },
+              { text: <span class="str">`${recipe.approvedBy || '_________________________'}`</span>,
+                fontSize: <span class="num">9</span>, margin: [<span class="num">0</span>,<span class="num">24</span>,<span class="num">0</span>,<span class="num">0</span>] },
+              { text: <span class="str">'(подпись / ФИО)'</span>, fontSize: <span class="num">8</span>, color: <span class="str">'#999'</span> }
+            ], width: <span class="str">'45%'</span>
+          },
+          {
+            stack: [
+              { text: <span class="str">'Место для печати:'</span>, fontSize: <span class="num">8</span>, color: <span class="str">'#999'</span> },
+              { text: <span class="str">'М.П.'</span>, fontSize: <span class="num">24</span>, color: <span class="str">'#eee'</span>,
+                alignment: <span class="str">'center'</span>, margin: [<span class="num">0</span>,<span class="num">8</span>,<span class="num">0</span>,<span class="num">0</span>] }
+            ], width: <span class="str">'*'</span>, alignment: <span class="str">'right'</span>
+          }
+        ], margin: [<span class="num">0</span>,<span class="num">20</span>,<span class="num">0</span>,<span class="num">0</span>]
+      }
+    ]
+  }
+}</pre>
+
+  <hr>
+
+  <!-- SEED DATA -->
+  <h3 style="font-size: 1.1rem; font-weight: 600; margin: 2rem 0 1rem; color: var(--accent2);">🌱 prisma/seed.ts — 100 стартовых ингредиентов</h3>
+  <div class="code-header"><span class="code-title">prisma/seed.ts (фрагмент)</span><span class="code-lang">TypeScript</span></div>
+  <pre><span class="kw">import</span> { PrismaClient, Unit } <span class="kw">from</span> <span class="str">'@prisma/client'</span>
+<span class="kw">const</span> prisma = <span class="kw">new</span> <span class="cls">PrismaClient</span>()
+
+<span class="kw">const</span> ingredients = [
+  <span class="cmt">// ── Мясо и птица ────────────────────────────────────</span>
+  { name:<span class="str">'Говядина (лопатка)'</span>,     unit:<span class="val">Unit.KG</span>, calories:<span class="num">187</span>, proteins:<span class="num">18.9</span>, fats:<span class="num">12.4</span>, carbs:<span class="num">0</span>,   coldLossPercent:<span class="num">26</span>, hotLossPercent:<span class="num">37</span>, pricePerUnit:<span class="num">520</span> },
+  { name:<span class="str">'Свинина (окорок)'</span>,         unit:<span class="val">Unit.KG</span>, calories:<span class="num">316</span>, proteins:<span class="num">16.3</span>, fats:<span class="num">27.8</span>, carbs:<span class="num">0</span>,   coldLossPercent:<span class="num">14</span>, hotLossPercent:<span class="num">40</span>, pricePerUnit:<span class="num">380</span> },
+  { name:<span class="str">'Курица (грудка)'</span>,           unit:<span class="val">Unit.KG</span>, calories:<span class="num">113</span>, proteins:<span class="num">23.6</span>, fats:<span class="num">1.9</span>,  carbs:<span class="num">0</span>,   coldLossPercent:<span class="num">12</span>, hotLossPercent:<span class="num">28</span>, pricePerUnit:<span class="num">290</span> },
+  { name:<span class="str">'Курица (бедро)'</span>,             unit:<span class="val">Unit.KG</span>, calories:<span class="num">185</span>, proteins:<span class="num">21.3</span>, fats:<span class="num">11.0</span>, carbs:<span class="num">0</span>,   coldLossPercent:<span class="num">20</span>, hotLossPercent:<span class="num">32</span>, pricePerUnit:<span class="num">220</span> },
+  { name:<span class="str">'Индейка (филе)'</span>,             unit:<span class="val">Unit.KG</span>, calories:<span class="num">157</span>, proteins:<span class="num">21.6</span>, fats:<span class="num">8.1</span>,  carbs:<span class="num">0</span>,   coldLossPercent:<span class="num">10</span>, hotLossPercent:<span class="num">27</span>, pricePerUnit:<span class="num">470</span> },
+  <span class="cmt">// ── Рыба и морепродукты ──────────────────────────────</span>
+  { name:<span class="str">'Лосось (филе)'</span>,              unit:<span class="val">Unit.KG</span>, calories:<span class="num">208</span>, proteins:<span class="num">20.0</span>, fats:<span class="num">13.6</span>, carbs:<span class="num">0</span>,   coldLossPercent:<span class="num">8</span>,  hotLossPercent:<span class="num">18</span>, pricePerUnit:<span class="num">980</span> },
+  { name:<span class="str">'Треска (филе)'</span>,              unit:<span class="val">Unit.KG</span>, calories:<span class="num">76</span>,  proteins:<span class="num">17.5</span>, fats:<span class="num">0.6</span>,  carbs:<span class="num">0</span>,   coldLossPercent:<span class="num">5</span>,  hotLossPercent:<span class="num">17</span>, pricePerUnit:<span class="num">340</span> },
+  { name:<span class="str">'Минтай (тушка)'</span>,             unit:<span class="val">Unit.KG</span>, calories:<span class="num">72</span>,  proteins:<span class="num">15.9</span>, fats:<span class="num">0.9</span>,  carbs:<span class="num">0</span>,   coldLossPercent:<span class="num">40</span>, hotLossPercent:<span class="num">16</span>, pricePerUnit:<span class="num">160</span> },
+  <span class="cmt">// ── Овощи ───────────────────────────────────────────</span>
+  { name:<span class="str">'Картофель'</span>,                  unit:<span class="val">Unit.KG</span>, calories:<span class="num">77</span>,  proteins:<span class="num">2.0</span>,  fats:<span class="num">0.4</span>,  carbs:<span class="num">16.3</span>, coldLossPercent:<span class="num">25</span>, hotLossPercent:<span class="num">3</span>,  pricePerUnit:<span class="num">35</span>  },
+  { name:<span class="str">'Морковь'</span>,                    unit:<span class="val">Unit.KG</span>, calories:<span class="num">35</span>,  proteins:<span class="num">1.3</span>,  fats:<span class="num">0.1</span>,  carbs:<span class="num">6.9</span>,  coldLossPercent:<span class="num">20</span>, hotLossPercent:<span class="num">5</span>,  pricePerUnit:<span class="num">45</span>  },
+  { name:<span class="str">'Лук репчатый'</span>,               unit:<span class="val">Unit.KG</span>, calories:<span class="num">41</span>,  proteins:<span class="num">1.4</span>,  fats:<span class="num">0.0</span>,  carbs:<span class="num">8.2</span>,  coldLossPercent:<span class="num">16</span>, hotLossPercent:<span class="num">26</span>, pricePerUnit:<span class="num">30</span>  },
+  { name:<span class="str">'Свёкла столовая'</span>,             unit:<span class="val">Unit.KG</span>, calories:<span class="num">43</span>,  proteins:<span class="num">1.5</span>,  fats:<span class="num">0.1</span>,  carbs:<span class="num">8.8</span>,  coldLossPercent:<span class="num">20</span>, hotLossPercent:<span class="num">2</span>,  pricePerUnit:<span class="num">40</span>  },
+  { name:<span class="str">'Капуста белокочанная'</span>,        unit:<span class="val">Unit.KG</span>, calories:<span class="num">27</span>,  proteins:<span class="num">1.8</span>,  fats:<span class="num">0.1</span>,  carbs:<span class="num">4.7</span>,  coldLossPercent:<span class="num">20</span>, hotLossPercent:<span class="num">8</span>,  pricePerUnit:<span class="num">28</span>  },
+  { name:<span class="str">'Томаты свежие'</span>,              unit:<span class="val">Unit.KG</span>, calories:<span class="num">20</span>,  proteins:<span class="num">1.1</span>,  fats:<span class="num">0.2</span>,  carbs:<span class="num">3.7</span>,  coldLossPercent:<span class="num">6</span>,  hotLossPercent:<span class="num">0</span>,  pricePerUnit:<span class="num">120</span> },
+  { name:<span class="str">'Огурцы свежие'</span>,              unit:<span class="val">Unit.KG</span>, calories:<span class="num">15</span>,  proteins:<span class="num">0.8</span>,  fats:<span class="num">0.1</span>,  carbs:<span class="num">2.8</span>,  coldLossPercent:<span class="num">5</span>,  hotLossPercent:<span class="num">0</span>,  pricePerUnit:<span class="num">90</span>  },
+  { name:<span class="str">'Перец болгарский'</span>,            unit:<span class="val">Unit.KG</span>, calories:<span class="num">27</span>,  proteins:<span class="num">1.3</span>,  fats:<span class="num">0.0</span>,  carbs:<span class="num">5.3</span>,  coldLossPercent:<span class="num">25</span>, hotLossPercent:<span class="num">5</span>,  pricePerUnit:<span class="num">150</span> },
+  { name:<span class="str">'Чеснок'</span>,                     unit:<span class="val">Unit.KG</span>, calories:<span class="num">149</span>, proteins:<span class="num">6.5</span>,  fats:<span class="num">0.5</span>,  carbs:<span class="num">29.9</span>, coldLossPercent:<span class="num">22</span>, hotLossPercent:<span class="num">0</span>,  pricePerUnit:<span class="num">200</span> },
+  <span class="cmt">// ── Зелень ──────────────────────────────────────────</span>
+  { name:<span class="str">'Петрушка (зелень)'</span>,          unit:<span class="val">Unit.KG</span>, calories:<span class="num">49</span>,  proteins:<span class="num">3.7</span>,  fats:<span class="num">0.4</span>,  carbs:<span class="num">6.3</span>,  coldLossPercent:<span class="num">26</span>, hotLossPercent:<span class="num">0</span>,  pricePerUnit:<span class="num">300</span> },
+  { name:<span class="str">'Укроп'</span>,                      unit:<span class="val">Unit.KG</span>, calories:<span class="num">38</span>,  proteins:<span class="num">2.5</span>,  fats:<span class="num">0.5</span>,  carbs:<span class="num">4.1</span>,  coldLossPercent:<span class="num">26</span>, hotLossPercent:<span class="num">0</span>,  pricePerUnit:<span class="num">280</span> },
+  <span class="cmt">// ── Крупы и макароны ─────────────────────────────────</span>
+  { name:<span class="str">'Рис длиннозёрный'</span>,           unit:<span class="val">Unit.KG</span>, calories:<span class="num">344</span>, proteins:<span class="num">6.7</span>,  fats:<span class="num">0.7</span>,  carbs:<span class="num">78.9</span>, coldLossPercent:<span class="num">0</span>,  hotLossPercent:<span class="num">0</span>,  pricePerUnit:<span class="num">85</span>  },
+  { name:<span class="str">'Гречка'</span>,                     unit:<span class="val">Unit.KG</span>, calories:<span class="num">313</span>, proteins:<span class="num">12.6</span>, fats:<span class="num">3.3</span>,  carbs:<span class="num">57.1</span>, coldLossPercent:<span class="num">0</span>,  hotLossPercent:<span class="num">0</span>,  pricePerUnit:<span class="num">120</span> },
+  { name:<span class="str">'Макароны'</span>,                   unit:<span class="val">Unit.KG</span>, calories:<span class="num">338</span>, proteins:<span class="num">10.4</span>, fats:<span class="num">1.1</span>,  carbs:<span class="num">69.7</span>, coldLossPercent:<span class="num">0</span>,  hotLossPercent:<span class="num">0</span>,  pricePerUnit:<span class="num">75</span>  },
+  <span class="cmt">// ... ещё 70+ ингредиентов в полном seed.ts</span>
+]
+
+<span class="kw">async function</span> <span class="fn">main</span>() {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">'🌱 Заполнение базы ингредиентами...'</span>)
+  <span class="kw">await</span> prisma.ingredient.<span class="fn">createMany</span>({
+    data: ingredients.<span class="fn">map</span>(i => ({ ...i, isPublic: <span class="kw">true</span> })),
+    skipDuplicates: <span class="kw">true</span>
+  })
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">`✅ Добавлено ${ingredients.length} ингредиентов`</span>)
+}
+<span class="fn">main</span>().<span class="fn">catch</span>(console.error).<span class="fn">finally</span>(() => prisma.<span class="fn">$disconnect</span>())</pre>
+</div>
+</section>
+
+<!-- DEPLOY -->
+<section id="deploy">
+<div class="section-inner">
+  <div class="section-tag">04 — Деплой</div>
+  <h2>Docker & Production</h2>
+
+  <div class="two-col">
+    <div>
+      <div class="code-header"><span class="code-title">Dockerfile</span><span class="code-lang">Docker</span></div>
+      <pre><span class="kw">FROM</span> node:20-alpine <span class="kw">AS</span> base
+<span class="kw">RUN</span> apk add --no-cache libc6-compat
+<span class="kw">WORKDIR</span> /app
+
+<span class="kw">FROM</span> base <span class="kw">AS</span> deps
+<span class="kw">COPY</span> package*.json ./
+<span class="kw">RUN</span> npm ci
+
+<span class="kw">FROM</span> base <span class="kw">AS</span> builder
+<span class="kw">COPY</span> --from=deps /app/node_modules ./node_modules
+<span class="kw">COPY</span> . .
+<span class="kw">RUN</span> npx prisma generate
+<span class="kw">RUN</span> npm run build
+
+<span class="kw">FROM</span> base <span class="kw">AS</span> runner
+<span class="kw">ENV</span> NODE_ENV=production
+<span class="kw">RUN</span> addgroup --system --gid 1001 nodejs
+<span class="kw">RUN</span> adduser --system --uid 1001 nextjs
+
+<span class="kw">COPY</span> --from=builder /app/public ./public
+<span class="kw">COPY</span> --from=builder --chown=nextjs:nodejs \
+     /app/.next/standalone ./
+<span class="kw">COPY</span> --from=builder --chown=nextjs:nodejs \
+     /app/.next/static ./.next/static
+
+<span class="kw">USER</span> nextjs
+<span class="kw">EXPOSE</span> 3000
+<span class="kw">ENV</span> PORT=3000
+<span class="kw">CMD</span> ["node", "server.js"]</pre>
+    </div>
+    <div>
+      <div class="code-header"><span class="code-title">docker-compose.yml</span><span class="code-lang">YAML</span></div>
+      <pre><span class="kw">version</span>: <span class="str">'3.9'</span>
+
+<span class="kw">services</span>:
+  <span class="prop">postgres</span>:
+    <span class="kw">image</span>: postgres:16-alpine
+    <span class="kw">restart</span>: unless-stopped
+    <span class="kw">environment</span>:
+      POSTGRES_DB: ttkexpert
+      POSTGRES_USER: ttk
+      POSTGRES_PASSWORD: <span class="str">${DB_PASSWORD}</span>
+    <span class="kw">volumes</span>:
+      - pgdata:/var/lib/postgresql/data
+    <span class="kw">healthcheck</span>:
+      test: [<span class="str">"CMD"</span>, <span class="str">"pg_isready"</span>, <span class="str">"-U"</span>, <span class="str">"ttk"</span>]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  <span class="prop">app</span>:
+    <span class="kw">build</span>: .
+    <span class="kw">restart</span>: unless-stopped
+    <span class="kw">depends_on</span>:
+      postgres:
+        condition: service_healthy
+    <span class="kw">environment</span>:
+      DATABASE_URL: postgresql://ttk:<span class="str">${DB_PASSWORD}</span>@postgres:5432/ttkexpert
+      NEXTAUTH_URL: <span class="str">${NEXTAUTH_URL}</span>
+      NEXTAUTH_SECRET: <span class="str">${NEXTAUTH_SECRET}</span>
+      GOOGLE_CLIENT_ID: <span class="str">${GOOGLE_CLIENT_ID}</span>
+      GOOGLE_CLIENT_SECRET: <span class="str">${GOOGLE_CLIENT_SECRET}</span>
+    <span class="kw">ports</span>:
+      - <span class="str">"3000:3000"</span>
+    <span class="kw">command</span>: >
+      sh -c "npx prisma migrate deploy
+             && npx prisma db seed
+             && node server.js"
+
+<span class="kw">volumes</span>:
+  pgdata:</pre>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <div class="code-header"><span class="code-title">.env.example</span><span class="code-lang">ENV</span></div>
+    <pre><span class="cmt"># База данных</span>
+<span class="dec">DATABASE_URL</span>=<span class="str">"postgresql://ttk:password@localhost:5432/ttkexpert"</span>
+<span class="dec">DB_PASSWORD</span>=<span class="str">"changeme_secure_password"</span>
+
+<span class="cmt"># NextAuth.js</span>
+<span class="dec">NEXTAUTH_URL</span>=<span class="str">"https://your-domain.eu"</span>
+<span class="dec">NEXTAUTH_SECRET</span>=<span class="str">"generate-with-openssl-rand-base64-32"</span>
+
+<span class="cmt"># Google OAuth (опционально)</span>
+<span class="dec">GOOGLE_CLIENT_ID</span>=<span class="str">""</span>
+<span class="dec">GOOGLE_CLIENT_SECRET</span>=<span class="str">""</span>
+
+<span class="cmt"># SMTP для email-магии (NextAuth email provider)</span>
+<span class="dec">SMTP_HOST</span>=<span class="str">"smtp.example.com"</span>
+<span class="dec">SMTP_PORT</span>=<span class="str">"587"</span>
+<span class="dec">SMTP_USER</span>=<span class="str">""</span>
+<span class="dec">SMTP_PASS</span>=<span class="str">""</span>
+<span class="dec">SMTP_FROM</span>=<span class="str">"noreply@your-domain.eu"</span></pre>
+  </div>
+
+  <div class="three-col" style="margin-top: 2rem;">
+    <div class="card">
+      <div class="card-icon">🇪🇺</div>
+      <h3>EU-хостинг</h3>
+      <p>Рекомендуемые провайдеры: <strong>Hetzner Cloud (Frankfurt/Helsinki)</strong>, Fly.io (Amsterdam), Railway.app (Frankfurt). PostgreSQL остаётся в ЕС — GDPR выполнен.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>GDPR</h3>
+      <p>Реализуйте <code>DELETE /api/account</code> для удаления всех данных пользователя. В schema.prisma каскадное удаление уже настроено через <code>onDelete: Cascade</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📦</div>
+      <h3>package.json (ключевые зависимости)</h3>
+      <p><code>next@15</code>, <code>@prisma/client</code>, <code>next-auth@4</code>, <code>@tanstack/react-query</code>, <code>zustand</code>, <code>pdfmake</code>, <code>react-hook-form</code>, <code>zod</code>, <code>bcryptjs</code></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p>ТТК Эксперт — MIT License · Open Source · EU Hosting · GDPR Compatible</p>
+  <p style="margin-top: 0.5rem;">Все расчёты по ГОСТ Р 53105-2008 и МР 2.3.1.2432-08</p>
+</footer>
+
+<script>
+// Simple tab switcher
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const group = tab.closest('.tab-group');
+    group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    group.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    group.querySelector('#' + tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
